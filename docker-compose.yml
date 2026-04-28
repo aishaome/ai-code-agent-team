@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  ai-code-agent-team:
+    build: .
+    container_name: ai-code-agent-team
+    env_file: .env
+    volumes:
+      - ./projects:/app/projects
+      - ./memory:/app/memory
+    restart: unless-stopped
+    ports:
+      - "8081:8081"  # Web 界面端口
